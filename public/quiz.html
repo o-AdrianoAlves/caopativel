@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Cãopativel | Quiz de Compatibilidade</title>
+
+  <script src="./js/sessao.js"></script>
+
+  <link rel="stylesheet" href="./css/estilo.css" />
+  <link rel="icon" href="./assets/icon/favicon2.ico" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+</head>
+
+<body>
+  <!--header inicio-->
+  <div class="header">
+    <div class="container">
+      <h1 class="titulo"> <img src="./assets/Gemini_Generated_Image_cnj5tvcnj5tvcnj5.jpg"></h1>
+      <ul class="navbar">
+        <li>
+          <a href="index.html">Inicial</a>
+        </li>
+        <li>
+          <a href="racas.html">Raças &#128062;</a>
+        </li>
+        <li>|</li>
+        <li>
+          <a href="login.html">Login</a>
+        </li>
+        <li>
+          <a href="cadastro.html">Cadastro</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!--header fim-->
+
+  <div class="login">
+    <div class="alerta_erro">
+      <div class="card_erro" id="cardErro">
+        <span id="mensagem_erro"></span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="card card-cadastro">
+        <h2>Descubra seu Cãopatível!</h2>
+      
+        <div class="formulario">
+          <div class="campo">
+            <span>Tipo de moradia:</span>
+            <select name="moradia" id="moradia">
+              <option value="" selected disabled>Escolha uma opção..</option>
+              <option value="1">Apartamento Pequeno / Studio</option>
+              <option value="2">Apartamento Médio / Grande</option>
+              <option value="3">Casa com quintal pequeno</option>
+              <option value="4">Casa ampla / Sítio / Chácara</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span>Tempo de Passeio Diário:</span>
+            <select name="passeio" id="passeio">
+              <option value="" selected disabled>Escolha uma opção..</option>
+              <option value="1">Menos de 30 minutos por dia</option>
+              <option value="2">De 30 a 60 minutos por dia</option>
+              <option value="3">De 1 a 2 horas por dia</option>
+              <option value="4">Mais de 2 horas por dia</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span>Tempo que o Cão Ficará Sozinho:</span>
+            <select name="temposozinho" id="temposozinho">
+              <option value="" selected disabled>Escolha uma opção..</option>
+              <option value="1">Mais de 8 horas por dia</option>
+              <option value="2">De 4 a 8 horas por dia</option>
+              <option value="3">Menos de 4 horas por dia</option>
+              <option value="4">Quase nunca (Home office)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span>Experiência com Cães:</span>
+            <select name="experiencia" id="experiencia">
+              <option value="" selected disabled>Escolha uma opção..</option>
+              <option value="1">Primeira viagem / Nenhuma experiência</option>
+              <option value="2">Intermediário / Já tive cães</option>
+              <option value="3">Experiente / Adestramento e alta energia</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span>Raça Desejada:</span>
+            <select name="racadesejada" id="racadesejada">
+              <option value="" selected disabled>Escolha uma opção..</option>
+              <option value="1">Pastor Alemão</option>
+              <option value="2">Doberman</option>
+              <option value="3">Pastor Belga Malinois</option>
+              <option value="4">Vira-Lata Caramelo</option>
+              <option value="5">Vira-Lata Fiapo de Manga</option>
+              <option value="6">Dachshund (Salsicha)</option>
+              <option value="7">Dálmata</option>
+              <option value="8">Pinscher</option>
+              <option value="9">Yorkshire Terrier</option>
+              <option value="10">Lhasa Apso</option>
+              <option value="11">American Pit Bull Terrier</option>
+              <option value="12">Poodle (Pequeno / Toy)</option>
+              <option value="13">Pug</option>
+              <option value="14">Husky Siberiano</option>
+              <option value="15">Labrador Retriever</option>
+            </select>
+          </div>
+
+          <button class="botao" onclick="responder()">Enviar</button>
+        </div>
+
+        <div id="div_aguardar" class="loading-div"></div>
+        <div id="div_erros_login"></div>
+      </div>
+    </div>
+  </div>
+
+  <!--footer inicio-->
+  <div class="footer">
+    <div class="container">
+      <h4>CÃOPATIVEL   &#128062;   SPTech &copy; 2026</h4>
+    </div>
+  </div>
+  <!--footer fim-->
+</body>
+
+</html>
+
+<script>
+  function responder() {
+
+    // Valores do Quiz
+    var moradiaVar = moradia.value;
+    var passeioVar = passeio.value;
+    var tempoSozinhoVar = temposozinho.value;
+    var experienciaVar = experiencia.value;
+    var racaDesejadaVar = racadesejada.value;
+
+    // 1. Validação de campos vazios
+    if (
+      moradiaVar == "" ||
+      passeioVar == "" ||
+      tempoSozinhoVar == "" ||
+      experienciaVar == "" ||
+      racaDesejadaVar == ""
+    ) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "Por favor, preencha todos os campos do quiz!";
+      setTimeout(sumirMensagem, 5000);
+      return false;
+    }
+
+    // 2. Envio dos dados para a API (routes/usuarios.js)
+    fetch("/usuarios/responder", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        idUsuarioServer: sessionStorage.ID_USUARIO, // <--- Pega o ID do usuário logado
+        moradiaServer: moradiaVar,
+        passeioServer: passeioVar,
+        sozinhoServer: tempoSozinhoVar,            // <--- Nome alinhado com o controller
+        experienciaServer: experienciaVar,
+        desejadaServer: racaDesejadaVar,           // <--- Nome alinhado com o controller
+        porcentagemServer: 80,                     // <--- Exemplo de porcentagem (ou calcule conforme sua regra)
+        compativelServer: 1                        // <--- 1 para compatível, 0 para incompatível
+      }),
+    })
+      .then(function (resposta) {
+        console.log("resposta: ", resposta);
+
+        if (resposta.ok) {
+          cardErro.style.display = "block";
+          mensagem_erro.innerHTML = "Quiz realizado com sucesso! Redirecionando para a dashboard...";
+
+          setTimeout(() => {
+            window.location = "dash.html";
+          }, 2000);
+        } else {
+          throw "Houve um erro ao tentar realizar o Quiz!";
+        }
+      })
+      .catch(function (resposta) {
+        console.log(`#ERRO: ${resposta}`);
+      });
+
+    return false;
+  }
+
+  function sumirMensagem() {
+    cardErro.style.display = "none";
+  }
+</script>

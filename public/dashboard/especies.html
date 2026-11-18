@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="shortcut icon" href="../assets/icon/favicon2.ico" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaTech | Especies</title>
+
+    <link rel="stylesheet" href="./../css/dashboards.css">
+    <link rel="stylesheet" href="./../css/especies.css">
+    <link rel="stylesheet" href="./../css/estilo.css" />
+
+    <script src="../js/sessao.js"></script>
+    <script src="../js/especies.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body onload="validarSessao(); inicializarEspeciesPage();">
+    <div class="janela">
+        <div class="header-left">
+            <h1>AquaTech</h1>
+
+            <div class="hello">
+                <h3>Ola, <span id="b_usuario">usuario</span>!</h3>
+            </div>
+
+            <div class="btn-nav-white">
+                <a href="./cards.html">
+                    <h3>Aquarios e Terrarios</h3>
+                </a>
+            </div>
+
+            <div class="btn-nav-white">
+                <a href="./dashboard.html">
+                    <h3>Graficos</h3>
+                </a>
+            </div>
+
+            <div class="btn-nav-white">
+                <a href="./mural.html">
+                    <h3>Mural de Avisos</h3>
+                </a>
+            </div>
+
+            <div class="btn-nav">
+                <h3>Catalogo de Especies</h3>
+            </div>
+
+            <div class="btn-logout" onclick="limparSessao()">
+                <h3>Sair</h3>
+            </div>
+        </div>
+
+        <main class="especies-main">
+            <section class="toolbar">
+                <h2>Catalogo de Especies</h2>
+                <button class="btn-principal" onclick="abrirFormularioNovaEspecie()">+ Nova Especie</button>
+            </section>
+
+            <section class="filtros">
+                <div class="filtro-item">
+                    <label for="filtro_nome">Busca por nome</label>
+                    <input id="filtro_nome" type="text" placeholder="Digite para filtrar" oninput="atualizarFiltroNome()">
+                </div>
+                <div class="filtro-item">
+                    <label for="filtro_tipo_agua">Tipo de agua</label>
+                    <select id="filtro_tipo_agua" onchange="atualizarFiltroTipoAgua()">
+                        <option value="">Todos</option>
+                        <option value="doce">Doce</option>
+                        <option value="salgada">Salgada</option>
+                    </select>
+                </div>
+                <div class="filtro-item">
+                    <label for="filtro_tamanho">Tamanho</label>
+                    <select id="filtro_tamanho" onchange="atualizarFiltroTamanho()">
+                        <option value="">Todos</option>
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio">Medio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="feedback_especies" class="feedback"></section>
+
+            <section class="tabela-wrapper">
+                <table class="tabela-especies">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo de Agua</th>
+                            <th>Tamanho</th>
+                            <th>Especie</th>
+                            <th>Acoes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela_especies_body"></tbody>
+                </table>
+            </section>
+
+            <section id="formulario_especie" class="painel-formulario oculto">
+                <h3 id="titulo_formulario">Nova Especie</h3>
+                <div class="form-grid">
+                    <label>
+                        Nome *
+                        <input id="input_nome" type="text" maxlength="100">
+                    </label>
+                    <label>
+                        Tipo de agua *
+                        <select id="select_tipo_agua">
+                            <option value="doce">Doce</option>
+                            <option value="salgada">Salgada</option>
+                        </select>
+                    </label>
+                    <label>
+                        Tamanho *
+                        <select id="select_tamanho">
+                            <option value="pequeno">Pequeno</option>
+                            <option value="medio">Medio</option>
+                            <option value="grande">Grande</option>
+                        </select>
+                    </label>
+                    <label>
+                        Especie taxonomica
+                        <input id="input_especie_taxonomica" type="text" maxlength="150">
+                    </label>
+                </div>
+                <div class="acoes-formulario">
+                    <button class="btn-principal" onclick="salvarEspecie()">Salvar</button>
+                    <button class="btn-secundario" onclick="cancelarFormulario()">Cancelar</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
