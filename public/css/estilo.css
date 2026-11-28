@@ -42,7 +42,7 @@ body {
 }
 
 .navbar {
-  width: 300px;
+  width: 430px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -399,4 +399,257 @@ input {
   line-height: 1.6; /* Aumenta o espaçamento entre linhas para facilitar a leitura */
   color: #333333;   /* Tom de cinza escuro para leitura confortável */
   margin: 0;
+}
+
+#aviso_atualizacao {
+  text-align: center;
+  margin: 10px 20px;
+  font-weight: 600;
+  color: #4d5300;
+}
+
+.institucional {
+  background-color: #fff8e8;
+  padding: 30px 0;
+}
+
+.institucional-container {
+  gap: 20px;
+}
+
+.bloco-institucional {
+  background-color: #fff;
+  border: 2px solid #e8d8b8;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+}
+
+.bloco-institucional h3 {
+  margin-top: 0;
+}
+
+.checklist-adocao {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.como-funciona {
+  padding: 35px 0;
+  background-color: #f2f3cf;
+}
+
+.passos-container {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.passos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.passo-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  border: 1px solid #dcdcb6;
+}
+
+.btn-cta-quiz {
+  margin-top: 20px;
+  background-color: #000;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.dash-quiz {
+  background-color: #f5f7d8;
+  min-height: calc(100vh - 230px);
+  padding: 24px 0 40px;
+}
+
+.dash-quiz-container {
+  flex-direction: column;
+}
+
+.subtitulo-dash {
+  margin-top: 0;
+}
+
+.kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  background-color: #fff;
+  border: 1px solid #d0d2a6;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.kpi-card h3 {
+  font-size: 15px;
+}
+
+.kpi-valor {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 4px 0;
+  line-height: 1.35;
+}
+
+.graficos-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.graficos-grid-simples {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.grafico-largo {
+  min-height: 320px;
+}
+
+.grafico-largo canvas {
+  max-height: 280px;
+}
+
+.grafico-radar {
+  min-height: 420px;
+}
+
+.grafico-radar canvas {
+  height: 360px !important;
+  max-height: 360px;
+}
+
+.grafico-top5 {
+  min-height: 270px;
+}
+
+.grafico-top5 canvas {
+  height: 210px !important;
+  max-height: 210px;
+}
+
+.descricao-radar {
+  margin-top: 0;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.fotos-resultado-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fotos-resultado-destaque {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
+.foto-resultado-card {
+  border: 1px solid #d0d2a6;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: #fbfce8;
+  text-align: center;
+}
+
+.foto-resultado-card h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.foto-resultado-nome {
+  margin: 8px 0 12px;
+  font-weight: 700;
+  min-height: 24px;
+  font-size: 18px;
+}
+
+.foto-resultado-card img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #d0d2a6;
+}
+
+.foto-resultado-card-grande {
+  padding: 14px;
+}
+
+.foto-resultado-card-grande img {
+  height: auto;
+  max-height: 300px;
+}
+
+.grafico-card {
+  background-color: #fff;
+  border: 1px solid #d0d2a6;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.resultado-texto {
+  margin-top: 14px;
+  background-color: #fff;
+  border: 1px solid #d0d2a6;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+@media (max-width: 900px) {
+  .passos-grid,
+  .kpis-grid,
+  .graficos-grid,
+  .graficos-grid-simples,
+  .fotos-resultado-destaque,
+  .fotos-resultado-grid,
+  .institucional-container {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .foto-resultado-card-grande img {
+    height: auto;
+    max-height: 240px;
+  }
+
+  .institucional-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar {
+    width: 390px;
+  }
 }
