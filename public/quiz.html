@@ -27,6 +27,9 @@
         <li>
           <a href="racas.html">Raças &#128062;</a>
         </li>
+        <li>
+          <a href="dash.html">Dashboard</a>
+        </li>
         <li>|</li>
         <li>
           <a href="login.html">Login</a>
@@ -48,10 +51,11 @@
     <div class="container">
       <div class="card card-cadastro">
         <h2>Descubra seu Cãopatível!</h2>
+        <p id="aviso_atualizacao"></p>
       
         <div class="formulario">
           <div class="campo">
-            <span>Tipo de moradia:</span>
+            <span>Qual é o seu tipo de moradia ? </span>
             <select name="moradia" id="moradia">
               <option value="" selected disabled>Escolha uma opção..</option>
               <option value="1">Apartamento Pequeno / Studio</option>
@@ -62,7 +66,7 @@
           </div>
 
           <div class="campo">
-            <span>Tempo de Passeio Diário:</span>
+            <span>Quanto tempo tem disponivel para Passeio Diário ?</span>
             <select name="passeio" id="passeio">
               <option value="" selected disabled>Escolha uma opção..</option>
               <option value="1">Menos de 30 minutos por dia</option>
@@ -73,7 +77,7 @@
           </div>
 
           <div class="campo">
-            <span>Tempo que o Cão Ficará Sozinho:</span>
+            <span>Quanto tempo que o Cão Ficará Sozinho ?</span>
             <select name="temposozinho" id="temposozinho">
               <option value="" selected disabled>Escolha uma opção..</option>
               <option value="1">Mais de 8 horas por dia</option>
@@ -84,34 +88,34 @@
           </div>
 
           <div class="campo">
-            <span>Experiência com Cães:</span>
+            <span>Qual o seu nivel de experiência com Cães ?</span>
             <select name="experiencia" id="experiencia">
               <option value="" selected disabled>Escolha uma opção..</option>
-              <option value="1">Primeira viagem / Nenhuma experiência</option>
+              <option value="1">Primeira viagem / Nunca tive cães</option>
               <option value="2">Intermediário / Já tive cães</option>
-              <option value="3">Experiente / Adestramento e alta energia</option>
+              <option value="3">Experiente / Adestramento de cães de alta energia e porte</option>
             </select>
           </div>
 
           <div class="campo">
-            <span>Raça Desejada:</span>
+            <span>Qual dessas raças você gostaria de ter ?</span>
             <select name="racadesejada" id="racadesejada">
               <option value="" selected disabled>Escolha uma opção..</option>
               <option value="1">Pastor Alemão</option>
-              <option value="2">Doberman</option>
-              <option value="3">Pastor Belga Malinois</option>
-              <option value="4">Vira-Lata Caramelo</option>
-              <option value="5">Vira-Lata Fiapo de Manga</option>
-              <option value="6">Dachshund (Salsicha)</option>
-              <option value="7">Dálmata</option>
-              <option value="8">Pinscher</option>
-              <option value="9">Yorkshire Terrier</option>
-              <option value="10">Lhasa Apso</option>
+              <option value="2">Vira-Lata Caramelo</option>
+              <option value="3">Dálmata</option>
+              <option value="4">Vira-Lata Fiapo de Manga</option>
+              <option value="5">Doberman</option>
+              <option value="6">Husky Siberiano</option>
+              <option value="7">Labrador Retriever</option>
+              <option value="8">Lhasa Apso</option>
+              <option value="9">Pastor Belga Malinois</option>
+              <option value="10">Pinscher</option>
               <option value="11">American Pit Bull Terrier</option>
               <option value="12">Poodle (Pequeno / Toy)</option>
               <option value="13">Pug</option>
-              <option value="14">Husky Siberiano</option>
-              <option value="15">Labrador Retriever</option>
+              <option value="14">Dachshund (Salsicha)</option>
+              <option value="15">Yorkshire Terrier</option>
             </select>
           </div>
 
@@ -136,6 +140,16 @@
 </html>
 
 <script>
+  // Mensagem inicial para o usuario: o quiz pode ser respondido novamente.
+  window.onload = function () {
+    aviso_atualizacao.innerHTML = "Você pode responder este quiz quantas vezes quiser. Cada envio gera um novo resultado.";
+  }
+
+  // Fluxo principal do quiz:
+  // 1) coleta respostas do formulario
+  // 2) valida campos obrigatorios
+  // 3) envia para /usuarios/responder
+  // 4) redireciona para a dashboard
   function responder() {
 
     // Valores do Quiz
@@ -159,7 +173,8 @@
       return false;
     }
 
-    // 2. Envio dos dados para a API (routes/usuarios.js)
+    // 2. Envio dos dados para a API.
+    // O backend calcula a compatibilidade e salva em resposta_quiz.
     fetch("/usuarios/responder", {
       method: "POST",
       headers: {
@@ -171,24 +186,26 @@
         passeioServer: passeioVar,
         sozinhoServer: tempoSozinhoVar,            // <--- Nome alinhado com o controller
         experienciaServer: experienciaVar,
-        desejadaServer: racaDesejadaVar,           // <--- Nome alinhado com o controller
-        porcentagemServer: 80,                     // <--- Exemplo de porcentagem (ou calcule conforme sua regra)
-        compativelServer: 1                        // <--- 1 para compatível, 0 para incompatível
+        desejadaServer: racaDesejadaVar            // <--- Nome alinhado com o controller
       }),
     })
       .then(function (resposta) {
         console.log("resposta: ", resposta);
 
         if (resposta.ok) {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "Quiz realizado com sucesso! Redirecionando para a dashboard...";
-
-          setTimeout(() => {
-            window.location = "dash.html";
-          }, 2000);
-        } else {
-          throw "Houve um erro ao tentar realizar o Quiz!";
+          return resposta.json();
         }
+
+        throw "Houve um erro ao tentar realizar o Quiz!";
+      })
+      .then(function (json) {
+        // 3. Feedback visual + redirecionamento para exibir o resultado na dashboard.
+        cardErro.style.display = "block";
+        mensagem_erro.innerHTML = "Quiz enviado com sucesso! Redirecionando para a dashboard...";
+
+        setTimeout(() => {
+          window.location = "dash.html";
+        }, 2000);
       })
       .catch(function (resposta) {
         console.log(`#ERRO: ${resposta}`);
