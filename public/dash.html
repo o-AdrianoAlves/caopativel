@@ -6,65 +6,306 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cãopatível &#128062;| Guia de Raças</title>
+    <title>Cãopatível | Dashboard</title>
 
     <script src="./js/sessao.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <link rel="stylesheet" href="./css/estilo.css">
     <link rel="icon" href="./assets/icon/favicon2.ico">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
 </head>
 
-<body>
-
-    <!-- Header / Navbar -->
+<body onload="iniciarDashboard()">
     <div class="header">
         <div class="container">
-            <h1 class="titulo"> <img src="./assets/Gemini_Generated_Image_cnj5tvcnj5tvcnj5.jpg"></h1>
+            <h1 class="titulo"><img src="./assets/Gemini_Generated_Image_cnj5tvcnj5tvcnj5.jpg"></h1>
             <ul class="navbar">
-                <li>
-                    <a href="./index.html">Inicial</a>
-                </li>
-                <li class="agora">
-                    <a href="#">Raças &#128062;</a>
-                </li>
+                <li><a href="./index.html">Inicial</a></li>
+                <li><a href="./racas.html">Raças &#128062;</a></li>
+                <li><a href="./quiz.html">Quiz</a></li>
+                <li class="agora"><a href="#">Dashboard</a></li>
                 <li>|</li>
-                <li>
-                    <a href="./login.html">Login</a>
-                </li>
-                <li>
-                    <a href="./cadastro.html">Cadastro</a>
-                </li>
+                <li><a href="#" onclick="limparSessao()">Sair</a></li>
             </ul>
         </div>
     </div>
 
-    <!-- Banner Principal -->
-    <div class="banner-racas">
-        <div class="container">
-            <h1>Confira a <span>Cãopatibilidade</span> mais adequada a seu estilo de <span>Vida</span> </h1> <br>
-
+    <div class="dash-quiz">
+        <div class="container dash-quiz-container">
+            <h1>Dashboard Cãopatível</h1>
+      
+            <h2><p></p><p class="subtitulo-dash">Olá, <span id="nome_usuario"></span>. Confira como ficou o <span>seu perfil</span> na Cãopativel e veja a sua <span>Cãopatibilidade</span> &#128062; </p>
+</p></h2>
+             
+            <div class="kpis-grid">
+                <div class="kpi-card">
+                    <h3>O cão mais compatível com seu perfil é</h3>
+                    <p id="kpi_indicado" class="kpi-valor">-</p>
+                </div>
+                <div class="kpi-card">
+                    <h3>A maioria dos usuários desejam</h3>
+                    <p id="kpi_querido" class="kpi-valor">-</p>
+                </div>
+                <div class="kpi-card">
+                    <h3> Quantas vezes o Quiz foi realizado ao todo ?</h3>
+                    <p id="kpi_total" class="kpi-valor">-</p>
+                </div>
             </div>
-    </div>
-    <div>
-        Cão compativel
-    </div> <br>
-    
-    <div>
-        cão escolhido
 
-    </div>
+            <div class="graficos-grid-simples">
+                <div class="grafico-card grafico-largo grafico-radar">
+                    <h3>Seu Resultado no Radar</h3>
+                    <p id="frase_resultado" class="descricao-radar">Carregando resultado...</p>
+                    <canvas id="graficoRadarComparativo"></canvas>
+                </div>
+                <div class="grafico-card grafico-largo grafico-top5">
+                    <h3>Top 5 Raças Mais Escolhidas Entre os Usuarios</h3>
+                    <canvas id="graficoTopRacas"></canvas>
+                </div>
+            </div>
 
-
-
-
-    <!-- Rodapé / Footer -->
-    <div class="footer">
-        <div class="container">
-            <h4>CÃOPATIVEL   &#128062;   SPTech &copy; 2026</h4>
+            <div class="fotos-resultado-destaque">
+                <div class="foto-resultado-card foto-resultado-card-grande">
+                    <h4>O Cão que Você gostaria de ter</h4>
+                    <p id="nome_foto_desejada" class="foto-resultado-nome">-</p>
+                    <img id="foto_raca_desejada" src="./assets/radares/pastor.jpg" alt="Foto da raça desejada">
+                </div>
+                <div class="foto-resultado-card foto-resultado-card-grande">
+                    <h4>O Cão mais Cãopativel com o seu perfil é</h4>
+                    <p id="nome_foto_compativel" class="foto-resultado-nome">-</p>
+                    <img id="foto_raca_compativel" src="./assets/radares/pastor.jpg" alt="Foto da raça mais compatível">
+                </div>
+            </div>
         </div>
     </div>
 
+    <div class="footer">
+        <div class="container">
+            <h4>CÃOPATIVEL &#128062; SPTech &copy; 2026</h4>
+        </div>
+    </div>
+
+    <script>
+        // Mapa de id da raca -> imagem exibida nos cards de resultado.
+        var fotosRacaPorId = {
+            1: './assets/radares/pastor.jpg',
+            2: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (1).bak.jpg',
+            3: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (2).bak.jpg',
+            4: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (3).bak.jpg',
+            5: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (4).bak.jpg',
+            6: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (5).bak.jpg',
+            7: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (6).bak.jpg',
+            8: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (7).bak.jpg',
+            9: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (8).bak.jpg',
+            10: './assets/radares/Gemini_Generated_Image_ds7bi2ds7bi2ds7b (9).bak.jpg',
+            11: './assets/radares/Gemini_Generated_Image (3).bak.jpeg',
+            12: './assets/radares/Gemini_Generated_Image (1).bak.jpeg',
+            13: './assets/radares/Gemini_Generated_Image (2).bak.jpeg',
+            14: './assets/radares/Gemini_Generated_Image.bak.jpeg',
+            15: './assets/radares/Gemini_Generated_Image_27yff827yff827yf.bak.jpg'
+        };
+
+        // Atualiza nome e foto da raca desejada e da raca mais compativel.
+        function atualizarFotosResultado(racaDesejada, racaCompativel) {
+            var fotoPadrao = './assets/radares/pastor.jpg';
+
+            var caminhoDesejada = fotosRacaPorId[Number(racaDesejada.id)] || fotoPadrao;
+            var caminhoCompativel = fotosRacaPorId[Number(racaCompativel.id)] || fotoPadrao;
+
+            nome_foto_desejada.innerHTML = racaDesejada.nome;
+            nome_foto_compativel.innerHTML = racaCompativel.nome;
+
+            foto_raca_desejada.src = caminhoDesejada;
+            foto_raca_desejada.alt = 'Foto 4 da raça ' + racaDesejada.nome;
+
+            foto_raca_compativel.src = caminhoCompativel;
+            foto_raca_compativel.alt = 'Foto 4 da raça ' + racaCompativel.nome;
+        }
+
+        // Monta o radar comparando 3 perfis:
+        // usuario, raca desejada e raca mais compativel.
+        function montarRadarComparativo(perfil, desejadaNome, desejadaEixos, compativelNome, compativelEixos, compatibilidadeDesejada) {
+            var corDesejadaLinha = 'rgba(44, 122, 255, 1)';
+            var corDesejadaFundo = 'rgba(44, 122, 255, 0.22)';
+
+            new Chart(document.getElementById('graficoRadarComparativo'), {
+                type: 'radar',
+                        data: {
+                    labels: ['Passeio', 'Moradia', 'Companhia', 'Experiência'],
+                    datasets: [
+                        {
+                            label: 'Seu Perfil',
+                            data: [perfil.passeio, perfil.moradia, perfil.sozinho, perfil.experiencia],
+                            borderColor: 'rgba(0, 0, 0, 1)',
+                            backgroundColor: 'rgba(0, 0, 0, 0)',
+                            pointBackgroundColor: 'rgba(0, 0, 0, 1)',
+                            pointBorderColor: 'rgba(0, 0, 0, 1)',
+                            borderWidth: 2,
+                            pointRadius: 4,
+                            fill: false
+                        },
+                        {
+                            label: desejadaNome,
+                            data: [desejadaEixos.passeio, desejadaEixos.moradia, desejadaEixos.sozinho, desejadaEixos.experiencia],
+                            borderColor: corDesejadaLinha,
+                            backgroundColor: corDesejadaFundo,
+                            pointBackgroundColor: corDesejadaLinha,
+                            pointBorderColor: corDesejadaLinha,
+                            borderWidth: 3,
+                            borderDash: [6, 4],
+                            pointRadius: 4,
+                            fill: false
+                        },
+                        {
+                            label: compativelNome,
+                            data: [compativelEixos.passeio, compativelEixos.moradia, compativelEixos.sozinho, compativelEixos.experiencia],
+                            borderColor: 'rgba(39, 174, 96, 1)',
+                            backgroundColor: 'rgba(39, 174, 96, 0.22)',
+                            pointBackgroundColor: 'rgba(39, 174, 96, 1)',
+                            pointBorderColor: 'rgba(39, 174, 96, 1)',
+                            borderWidth: 4,
+                            pointRadius: 5,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            suggestedMin: 0,
+                            suggestedMax: 4,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Monta grafico de barras horizontal com o Top 5 das racas mais escolhidas.
+        function montarGraficoTopRacas(topRacas) {
+            var labels = [];
+            var valores = [];
+
+            for (var i = 0; i < topRacas.length; i++) {
+                labels.push(topRacas[i].nome);
+                valores.push(Number(topRacas[i].totalEscolhas));
+            }
+
+            if (labels.length == 0) {
+                labels.push('Sem dados');
+                valores.push(0);
+            }
+
+            new Chart(document.getElementById('graficoTopRacas'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Quantidade de escolhas',
+                        data: valores,
+                        borderColor: 'rgba(0, 0, 0, 1)',
+                        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Inicializa dashboard:
+        // 1) valida sessao
+        // 2) busca resultado individual do quiz
+        // 3) busca KPIs globais
+        function iniciarDashboard() {
+            var idUsuario = sessionStorage.ID_USUARIO;
+
+            if (!idUsuario) {
+                window.location = 'login.html';
+                return;
+            }
+
+            nome_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+
+            // Resultado individual: recomendacao personalizada do usuario logado.
+            fetch(`/usuarios/quiz-resultado/${idUsuario}`, { cache: 'no-store' })
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        return resposta.json();
+                    }
+
+                    throw 'Você ainda não respondeu o quiz.';
+                })
+                .then(function (json) {
+                    montarRadarComparativo(
+                        json.perfilUsuario,
+                        json.racaDesejada.nome,
+                        json.racaDesejada.eixos,
+                        json.racaCompativel.nome,
+                        json.racaCompativel.eixos,
+                        json.racaDesejada.compatibilidade
+                    );
+
+                    if (json.analiseCompatibilidade && json.analiseCompatibilidade.mensagem) {
+                        frase_resultado.innerHTML = json.analiseCompatibilidade.mensagem;
+                    } else {
+                        frase_resultado.innerHTML =
+                            `Sua raça desejada foi o <strong>${json.racaDesejada.nome}</strong> ${json.racaDesejada.compatibilidade}% de compatibilidade. ` +
+                            `Pelo seu perfil, o cão mais indicado é o <strong>${json.racaCompativel.nome}</strong> ${json.racaCompativel.compatibilidade}% de <b> Cãopatibilidade</b>.`;
+                    }
+
+                    kpi_indicado.innerHTML = `${json.racaCompativel.nome} com ${json.racaCompativel.compatibilidade}% de compatibilidade.`;
+
+                    atualizarFotosResultado(json.racaDesejada, json.racaCompativel);
+                })
+                .catch(function (erro) {
+                    frase_resultado.innerHTML = erro;
+                    kpi_indicado.innerHTML = 'Sem resultado do quiz';
+                });
+
+            // KPIs globais: dados agregados de todos os quizzes respondidos.
+            fetch('/usuarios/quiz-kpis', { cache: 'no-store' })
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        return resposta.json();
+                    }
+
+                    throw 'Erro ao carregar KPIs.';
+                })
+                .then(function (json) {
+                    if (json.kpis.caoMaisQuerido) {
+                        kpi_querido.innerHTML = `${json.kpis.caoMaisQuerido.nome}.`;
+                    } else {
+                        kpi_querido.innerHTML = 'Sem dados';
+                    }
+
+                    kpi_total.innerHTML = json.kpis.pessoasQueFizeramQuiz;
+
+                    montarGraficoTopRacas(json.topRacasQueridas || []);
+
+                    if (!json.topRacasQueridas || json.topRacasQueridas.length == 0) {
+                        frase_resultado.innerHTML += ' Ainda não há respostas suficientes para montar o Top 5.';
+                    }
+                })
+                .catch(function () {
+                    kpi_indicado.innerHTML = 'Erro';
+                    kpi_querido.innerHTML = 'Erro';
+                    kpi_total.innerHTML = 'Erro';
+                    frase_resultado.innerHTML = 'Não foi possível carregar os dados da dashboard.';
+                });
+        }
+    </script>
 </body>
 
 </html>
