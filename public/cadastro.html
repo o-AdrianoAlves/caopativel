@@ -27,6 +27,9 @@
         <li>
           <a href="racas.html">Raças &#128062;</a>
         </li>
+        <li>
+          <a href="dash.html">Dashboard</a>
+        </li>
         <li>|</li>
         <li>
           <a href="login.html">Login</a>
@@ -111,7 +114,21 @@
       confirmacaoSenhaVar == "" 
     ) {
       cardErro.style.display = "block";
-      mensagem_erro.innerHTML = "Por favor, preencha todos os campos do cadastro e do quiz!";
+      mensagem_erro.innerHTML = "Por favor, preencha todos os campos do cadastro.";
+      setTimeout(sumirMensagem, 5000);
+      return false;
+    }
+
+    if (!emailVar.includes("@") || !emailVar.includes(".")) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "Digite um email válido.";
+      setTimeout(sumirMensagem, 5000);
+      return false;
+    }
+
+    if (senhaVar.length < 6) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "A senha precisa ter ao menos 6 caracteres.";
       setTimeout(sumirMensagem, 5000);
       return false;
     }

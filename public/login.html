@@ -29,6 +29,9 @@
                 <li>
                     <a href="racas.html">Raças &#128062;</a>
                 </li>
+                <li>
+                    <a href="dash.html">Dashboard</a>
+                </li>
                 <li>|</li>
                 <li class="agora">
                     <a href="#">Login</a>
@@ -91,7 +94,17 @@
 
         if (emailVar == "" || senhaVar == "") {
             cardErro.style.display = "block"
-            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            mensagem_erro.innerHTML = "Preencha email e senha para continuar.";
+            finalizarAguardar();
+            return false;
+        } else if (!emailVar.includes("@") || !emailVar.includes(".")) {
+            cardErro.style.display = "block"
+            mensagem_erro.innerHTML = "Digite um email válido.";
+            finalizarAguardar();
+            return false;
+        } else if (senhaVar.length < 6) {
+            cardErro.style.display = "block"
+            mensagem_erro.innerHTML = "A senha precisa ter ao menos 6 caracteres.";
             finalizarAguardar();
             return false;
         }
