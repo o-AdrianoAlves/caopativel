@@ -1,19 +1,17 @@
--- ========================================================
--- BD do Projeto Cãopatível
--- Autor: Adriano Alves (SPTech)
+-- Projeto Cãopatível
 
 CREATE DATABASE caopativel;
 USE caopativel;
 
--- 1. Tabela de Usuários (Autenticação web-data-viz)
+
 CREATE TABLE usuario (
-    idUsuario INT PRIMARY KEY AUTO_INCREMENT,
+    id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(60) NOT NULL,
     email VARCHAR(60) UNIQUE NOT NULL,
     senha VARCHAR(60) NOT NULL
 );
 
--- 2. Tabela de Catálogo de Raças e Requisitos Mínimos
+
 CREATE TABLE raca (
     idRaca INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(50) NOT NULL,
@@ -21,9 +19,7 @@ CREATE TABLE raca (
     min_passeio TINYINT NOT NULL,   -- 1: <30min | 2: 30-60min | 3: 1-2h | 4: >2h
     min_moradia TINYINT NOT NULL,   -- 1: Ap Pequeno | 2: Ap Médio | 3: Casa | 4: Sítio/Quintal
     max_sozinho TINYINT NOT NULL,   -- 1: >8h | 2: 4-8h | 3: <4h | 4: Quase nunca
-    exp_requerida TINYINT NOT NULL, -- 1: Iniciante | 2: Intermediário | 3: Experiente
-    tags VARCHAR(200) NOT NULL,
-    descricao TEXT NOT NULL
+    exp_requerida TINYINT NOT NULL -- 1: Iniciante | 2: Intermediário | 3: Experiente
 );
 
 -- 3. Tabela de Respostas do Quiz e Avaliação de Compatibilidade
@@ -36,15 +32,13 @@ CREATE TABLE resposta_quiz (
     tempo_sozinho TINYINT NOT NULL,
     experiencia TINYINT NOT NULL,
     porcentagem_compatibilidade INT NOT NULL, -- Valor de 0 a 100 para o Chart.js
-    is_compativel TINYINT NOT NULL,           -- 1 = Compatível | 0 = Incompatível
     dtResposta DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (fkUsuario) REFERENCES usuario(idUsuario),
+    FOREIGN KEY (fkUsuario) REFERENCES usuario(id),
     FOREIGN KEY (fkRacaDesejada) REFERENCES raca(idRaca)
 );
 
 
 -- Carga Inicial de Dados (INSERTS DAS 15 RAÇAS DEFINIDAS)
-
 
 INSERT INTO raca (nome, porte, min_passeio, min_moradia, max_sozinho, exp_requerida, tags, descricao) VALUES
 ('Pastor Alemão', 'Grande', 3, 3, 2, 3, 'Guarda, Inteligência de Trabalho, Leal, Equilibrado', 'Cão de trabalho e guarda de excelência. Necessita de espaço amplo, estímulo mental e exercícios físicos diários.'),
@@ -64,5 +58,87 @@ INSERT INTO raca (nome, porte, min_passeio, min_moradia, max_sozinho, exp_requer
 ('Yorkshire Terrier', 'Pequeno', 1, 1, 2, 2, 'Porte Mini, Pelagem Longa, Alerta, Vida em Apartamento', 'Porte pequeno com temperamento alerta. Excelente para apartamentos, exigindo cuidados periódicos com a pelagem.');
 
 
+use caopativel;
 SHOW TABLES;
 SELECT idRaca, nome, porte, tags FROM raca;
+select * from usuario;
+select * from resposta_quiz;
+SHOW INDEX FROM resposta_quiz;
+SHOW INDEX FROM resposta_quiz;
+SHOW INDEX FROM resposta_quiz;
+
+
+
+-- SELECTS DA API 
+
+-- login
+SELECT id, nome, email, senha
+FROM usuario
+WHERE email = 'email' AND senha = 'senha';
+
+
+-- Resultado do quiz do usuário (com JOIN na raça)
+SELECT
+    rq.fkUsuario,
+    rq.fkRacaDesejada,
+    rq.tipo_moradia,
+    rq.tempo_passeio,
+    rq.tempo_sozinho,
+    rq.experiencia,
+    rq.porcentagem_compatibilidade,
+    r.idRaca,
+    r.nome,
+    r.min_moradia,
+    r.min_passeio,
+    r.max_sozinho,
+    r.exp_requerida
+FROM resposta_quiz rq
+INNER JOIN raca r ON r.idRaca = rq.fkRacaDesejada
+WHERE rq.fkUsuario = 2
+ORDER BY rq.dtResposta DESC, rq.idResposta DESC
+LIMIT 1;
+
+
+-- Listar raças
+
+SELECT idRaca, nome, min_moradia, min_passeio, max_sozinho, exp_requerida
+FROM raca
+ORDER BY idRaca;
+
+
+
+-- Listar respostas do quiz (base para KPIs)
+
+SELECT fkUsuario, fkRacaDesejada, tipo_moradia, tempo_passeio, tempo_sozinho, experiencia
+FROM resposta_quiz;
+
+
+-- Raça mais querida
+
+SELECT r.idRaca, r.nome, COUNT(*) AS totalEscolhas
+FROM resposta_quiz rq
+INNER JOIN raca r ON r.idRaca = rq.fkRacaDesejada
+GROUP BY r.idRaca, r.nome
+ORDER BY totalEscolhas DESC
+LIMIT 1;
+
+
+--  Top raças mais queridas (Top N)
+
+SELECT r.nome, COUNT(*) AS totalEscolhas
+FROM resposta_quiz rq
+INNER JOIN raca r ON r.idRaca = rq.fkRacaDesejada
+GROUP BY r.idRaca, r.nome
+ORDER BY totalEscolhas DESC
+LIMIT 1;
+
+-- Total de pessoas que fizeram quiz
+SELECT COUNT(*) AS totalPessoas
+FROM resposta_quiz;
+
+
+-- SELECT auxiliar no SQL de banco (script)
+
+SELECT idRaca, nome, porte FROM raca;
+
+
